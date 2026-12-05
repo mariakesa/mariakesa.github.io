@@ -570,6 +570,10 @@
 
   <div class="story-break"><span>⬡ Laborikirje #2 ⬡</span></div>
 
+  <section class="story">
+    <span class="kicker">Delay embedding</span>
+    <h2 class="story-title">Mesitaru helidünaamika Takensi viiteruumis</h2>
+
     <p class="body-text">Mesilased elavad massilistes kolooniates. Tüüpiliselt kümnetes tuhandetes isendeid teevad tööd, et täita kollektiivne eesmärk. Nende kooselu-melu saab monitoorida kasutades helisensoreid. Siin on väike analüüs, mis ma tegin Kaggle’i mesitaru helisalvestistest <a href="https://www.kaggle.com/datasets/harshkumar1711/beehive-audio-dataset-with-queen-and-without-queen/data" target="_blank" rel="noopener">https://www.kaggle.com/datasets/harshkumar1711/beehive-audio-dataset-with-queen-and-without-queen/data</a> Andmestikus oli 2000 kuningannata koloonia helisalvestist, 4000 kuningannaga helisalvestist ja 2000 müra salvestust. Heliklipid olid 10 sekundit pikad, salvestamissagedusega 32,000 Hz.</p>
 
   <p class="body-text">Ma tegin kõige pealt spektrogrammi ühest helifailist kasutades lühiajalist Fourier teisendust (short-time Fourier transform, STFT). See on näidatud joonisel 1 ja 2. Spektrogramm tundus mürane ja seal ei olnud väga palju tunnuseid. Näha oli nõrku vertikaalseid jooni, mis võivad olla lihtsalt shot müra (shot noise) või mingid väga lühiajalised broad-band sündmused. Samuti oli näha horisontaalseid triipe, mis näitavad, et teatud sagedused esinevad pidevalt salvestise ajal.</p>
@@ -668,6 +672,7 @@ tau = round(SAMPLE_RATE * DELAY_MS / 1000)</code></pre>
     <img src="images/joonis7.png" alt="Joonis 7 — Gaussi mudelile allumatud broadband sündmused">
     <figcaption>Joonis 7</figcaption>
   </figure>
+  </section>
 
 </main>
 
