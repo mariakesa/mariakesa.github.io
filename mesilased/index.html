@@ -251,6 +251,121 @@
     margin: 3em 0;
   }
 
+  .story-break {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 4.5em 0 3em;
+  }
+  .story-break::before, .story-break::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+  .story-break span {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--honey-deep);
+    white-space: nowrap;
+  }
+
+  h2.story-title {
+    font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.4em 0 0.9em;
+    color: var(--ink);
+  }
+
+  h3.section-title {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--honey-deep);
+    margin: 2.2em 0 0.9em;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  ul.body-list {
+    margin: -0.6em 0 1.4em;
+    padding-left: 1.3em;
+    font-size: 1.08rem;
+    color: var(--ink);
+  }
+  ul.body-list li { margin: 0.3em 0; }
+
+  .equation {
+    text-align: center;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 1.15rem;
+    color: var(--honey-deep);
+    margin: 1.8em 0;
+    padding: 16px;
+    background: var(--bg-paper);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+  }
+
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2em 0;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.84rem;
+    background: var(--bg-paper);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px var(--card-shadow);
+  }
+  table.data-table th, table.data-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+  }
+  table.data-table th {
+    background: rgba(200, 134, 13, 0.08);
+    color: var(--honey-deep);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.72rem;
+  }
+  table.data-table td:not(:first-child),
+  table.data-table th:not(:first-child) { text-align: right; }
+  table.data-table tr:last-child td { border-bottom: none; }
+  table.data-table tr.total-row td { font-weight: 600; color: var(--honey-deep); }
+
+  .link-card {
+    display: block;
+    margin: 2em 0;
+    padding: 18px 20px;
+    background: var(--bg-paper);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    box-shadow: 0 6px 20px var(--card-shadow);
+    text-decoration: none;
+  }
+  .link-card:hover { border-color: var(--honey); }
+  .link-card .link-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--honey-deep);
+    margin-bottom: 6px;
+    display: block;
+  }
+  .link-card .link-url {
+    color: var(--ink);
+    font-size: 0.95rem;
+    word-break: break-word;
+  }
+
   footer {
     text-align: center;
     padding: 30px 24px 60px;
@@ -342,7 +457,120 @@
 
 <main>
 
-  <p class="body-text">Mesilased elavad massilistes kolooniates. Tüüpiliselt kümnetes tuhandetes isendeid teevad tööd, et täita kollektiivne eesmärk. Nende kooselu-melu saab monitoorida kasutades helisensoreid. Siin on väike analüüs, mis ma tegin Kaggle’i mesitaru helisalvestistest <a href="https://www.kaggle.com/datasets/harshkumar1711/beehive-audio-dataset-with-queen-and-without-queen/data" target="_blank" rel="noopener">https://www.kaggle.com/datasets/harshkumar1711/beehive-audio-dataset-with-queen-and-without-queen/data</a> Andmestikus oli 2000 kuningannata koloonia helisalvestist, 4000 kuningannaga helisalvestist ja 2000 müra salvestust. Heliklipid olid 10 sekundit pikad, salvestamissagedusega 32,000 Hz.</p>
+  <section class="story">
+    <span class="kicker">Transfer learning</span>
+    <h2 class="story-title">BEATs eeltreenitud mudeli rakendamine mesitaru helide klassifitseerimiseks</h2>
+
+    <h3 class="section-title">Eksperimendi eesmärk</h3>
+    <p class="body-text">Eksperimendi eesmärk oli uurida, kuivõrd on üldotstarbelise eeltreenitud audiomudeli BEATs (Audio Pre-Training with Acoustic Tokenizers) õpitud representatsioonid informatiivsed mesitaru bioloogilise seisundi tuvastamisel.</p>
+    <p class="body-text">Klassifitseerimisülesandes eristasime kolme heliklippide kategooriat:</p>
+    <ul class="body-list">
+      <li><strong>External Noise</strong> — väline müra;</li>
+      <li><strong>QueenBee Absent</strong> — mesilasema puudub;</li>
+      <li><strong>QueenBee Present</strong> — mesilasema on olemas.</li>
+    </ul>
+
+    <h3 class="section-title">Mudeli arhitektuur ja treenimine</h3>
+    <p class="body-text">Kasutasin eeltreenitud mudelit <code>BEATs_iter3_plus_AS2M</code>. Helisalvestised diskreediti ümber sagedusele 16 kHz, mis vastab BEATs mudeli sisendi nõuetele.</p>
+    <p class="body-text">BEATs enkoderi kõik 90 311 792 parameetrit olid treeningu ajal fikseeritud (<em>frozen</em>). Treenisin ainult lineaarset klassifitseerimiskihti (<em>classification head</em>), mis teisendab 768-dimensionaalse heliklipi representatsiooni kolme klassi logititeks. Treenitavate parameetrite arv oli seega:</p>
+
+    <div class="equation">768 × 3 + 3 = 2307</div>
+
+    <p class="body-text">Ligikaudu 0,0026% kogu mudeli parameetritest olid treenitavad. Sellist lähenemist nimetatakse <em>linear probing'uks</em>. Meetod võimaldab hinnata, kui hästi on eeltreenitud mudeli representatsiooniruumis erinevad klassid lineaarselt eraldatavad, ilma et enkoderi enda representatsioone treeningu käigus muudetaks.</p>
+
+    <h3 class="section-title">Andmestik ja selle jaotus</h3>
+    <p class="body-text">Algne andmestik koosnes 8000 heliklipist. Andmestik jaotati stratifitseeritult kolmeks sõltumatuks alamhulgaks, säilitades igas alamhulgas klasside ligikaudsed proportsioonid.</p>
+    <ul class="body-list">
+      <li>Treeningandmestik: 70%</li>
+      <li>Valideerimisandmestik: 15%</li>
+      <li>Testandmestik: 15%</li>
+    </ul>
+
+    <table class="data-table">
+      <thead>
+        <tr><th>Klass</th><th>Train</th><th>Validation</th><th>Test</th><th>Kokku</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>External Noise</td><td>1400</td><td>300</td><td>300</td><td>2000</td></tr>
+        <tr><td>QueenBee Absent</td><td>1400</td><td>300</td><td>300</td><td>2000</td></tr>
+        <tr><td>QueenBee Present</td><td>2800</td><td>600</td><td>600</td><td>4000</td></tr>
+        <tr class="total-row"><td>Kokku</td><td>5600</td><td>1200</td><td>1200</td><td>8000</td></tr>
+      </tbody>
+    </table>
+
+    <p class="body-text">Enne treeningut kontrolliti heliklippide kvaliteeti, sealhulgas nende kestust, amplituudi ning arvulist korrektsust pärast monoheliks teisendamist ja ümberdiskreetimist. Sobimatud heliklipid jäeti treeningust välja.</p>
+    <p class="body-text">Valideerimisandmestikku kasutati mudeli valimiseks ja varajaseks peatamiseks (<em>early stopping</em>). Testandmestikku mudeli parameetrite optimeerimiseks ei kasutatud.</p>
+
+    <h3 class="section-title">Treeningu hüperparameetrid</h3>
+    <table class="data-table">
+      <tbody>
+        <tr><td>Batch size</td><td>8</td></tr>
+        <tr><td>Maksimaalne epohhide arv</td><td>10</td></tr>
+        <tr><td>Learning rate</td><td>0.00001</td></tr>
+        <tr><td>Optimiseerimisalgoritm</td><td>AdamW</td></tr>
+        <tr><td>Weight decay</td><td>0.0001</td></tr>
+        <tr><td>Loss function</td><td>Cross-entropy</td></tr>
+        <tr><td>Arvutustäpsus</td><td>FP32</td></tr>
+        <tr><td>Gradient clipping</td><td>1.0</td></tr>
+        <tr><td>Early stopping patience</td><td>3</td></tr>
+        <tr><td>Random seed</td><td>42</td></tr>
+        <tr><td>Diskreetimissagedus</td><td>16 kHz</td></tr>
+        <tr><td>Representatsiooni dimensioon</td><td>768</td></tr>
+        <tr><td>Treenitavate parameetrite arv</td><td>2307</td></tr>
+        <tr><td>Fikseeritud enkoderi parameetrite arv</td><td>90 311 792</td></tr>
+        <tr><td>GPU</td><td>NVIDIA RTX A4500 Laptop GPU</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="section-title">Tulemused</h3>
+    <p class="body-text">Parim valideerimisandmestiku põhjal valitud mudel rakendati eraldiseisvale testandmestikule (<em>held-out test set</em>), mis koosnes 1200 heliklipist.</p>
+
+    <table class="data-table">
+      <tbody>
+        <tr><td>Test loss</td><td>0,03423</td></tr>
+        <tr><td>Accuracy</td><td>99,75%</td></tr>
+        <tr><td>Macro F1-score</td><td>99,7497%</td></tr>
+        <tr><td>Õigesti klassifitseeritud heliklipid</td><td>1197</td></tr>
+        <tr><td>Valesti klassifitseeritud heliklipid</td><td>3</td></tr>
+      </tbody>
+    </table>
+
+    <p class="body-text">Mudel klassifitseeris õigesti 1197 heliklippi 1200-st, kusjuures kõrge klassifitseerimistäpsus saavutati kõigis kolmes kategoorias.</p>
+
+    <figure class="fig">
+      <img src="images/confusion_counts.png" alt="Segadusmaatriks testandmestikul — klasside kaupa õigesti ja valesti klassifitseeritud heliklipid">
+      <figcaption>Segadusmaatriks (test)</figcaption>
+    </figure>
+
+    <h3 class="section-title">Tulemuste interpretatsioon</h3>
+    <p class="body-text">Kõrge klassifitseerimistäpsus ei ole üllatav, kuna erinevatele klassidele vastavate heliklippide representatsioonid olid suurel määral eraldatavad juba eeltreenitud BEATs mudeli representatsioonide peakomponentanalüüsi (PCA) kolmedimensionaalses projektsioonis.</p>
+
+    <a class="link-card" href="beats_feature_visualization/bee_beats_pca_3d.html" target="_blank" rel="noopener">
+      <span class="link-label">Interaktiivne 3D PCA visualisatsioon</span>
+      <span class="link-url">beats_feature_visualization/bee_beats_pca_3d.html →</span>
+    </a>
+
+    <p class="body-text">Eksperimendi kõige huvitavam tulemus seisneb selles, et mesilasema olemasolu ja puudumise eristamiseks ei olnud vaja muuta eeltreenitud enkoderi parameetreid. Piisas 2307 parameetriga lineaarsest klassifikaatorist.</p>
+    <p class="body-text">See viitab sellele, et üldotstarbelise audiomudeli õpitud representatsioonid sisaldavad juba olulist informatsiooni, mis võimaldab antud andmestikus eristada mesitaru erinevaid seisundeid.</p>
+    <p class="body-text">Tulemus demonstreerib siirdeõppe (<em>transfer learning</em>) potentsiaali bioakustiliste signaalide analüüsis.</p>
+
+    <h3 class="section-title">Metodoloogilised piirangud</h3>
+    <p class="body-text">Vaatamata väga kõrgele klassifitseerimistäpsusele tuleb arvestada, et antud eksperimendis toimus üheainsa taru tasandil. Andmestikus on märgitud, et nii kuningannaga kui kuningannata heliklipid tulid Hive1'st.</p>
+    <p class="body-text">Tulevikus, kui samast mesitarust või pikemast helisalvestisest pärinevad heliklipid satuvad nii treening- kui ka testandmestikku, võib mudel kasutada klassifitseerimiseks salvestuskeskkonnale, konkreetsele mesitarule või salvestusseadmele iseloomulikke tunnuseid. Võimalik, et tuleb treenida iga taru jaoks eraldi mudel.</p>
+    <p class="body-text">Me ei saa praeguse eksperimendi põhjal veel järeldada, et mudel saavutaks samaväärse klassifitseerimistäpsuse täiesti uute mesitarude puhul.</p>
+
+    <h3 class="section-title">Reprodutseeritavus</h3>
+    <p class="body-text">Eksperimendis kasutatud treeningskript on kättesaadav GitHubis:</p>
+
+    <a class="link-card" href="https://github.com/mariakesa/mariakesa.github.io/blob/main/mesilased/train_beeats_head_only_v2.py" target="_blank" rel="noopener">
+      <span class="link-label">Treeningskript</span>
+      <span class="link-url">train_beeats_head_only_v2.py →</span>
+    </a>
+  </section>
+
+  <div class="story-break"><span>⬡ Laborikirje #2 ⬡</span></div>
+
+    <p class="body-text">Mesilased elavad massilistes kolooniates. Tüüpiliselt kümnetes tuhandetes isendeid teevad tööd, et täita kollektiivne eesmärk. Nende kooselu-melu saab monitoorida kasutades helisensoreid. Siin on väike analüüs, mis ma tegin Kaggle’i mesitaru helisalvestistest <a href="https://www.kaggle.com/datasets/harshkumar1711/beehive-audio-dataset-with-queen-and-without-queen/data" target="_blank" rel="noopener">https://www.kaggle.com/datasets/harshkumar1711/beehive-audio-dataset-with-queen-and-without-queen/data</a> Andmestikus oli 2000 kuningannata koloonia helisalvestist, 4000 kuningannaga helisalvestist ja 2000 müra salvestust. Heliklipid olid 10 sekundit pikad, salvestamissagedusega 32,000 Hz.</p>
 
   <p class="body-text">Ma tegin kõige pealt spektrogrammi ühest helifailist kasutades lühiajalist Fourier teisendust (short-time Fourier transform, STFT). See on näidatud joonisel 1 ja 2. Spektrogramm tundus mürane ja seal ei olnud väga palju tunnuseid. Näha oli nõrku vertikaalseid jooni, mis võivad olla lihtsalt shot müra (shot noise) või mingid väga lühiajalised broad-band sündmused. Samuti oli näha horisontaalseid triipe, mis näitavad, et teatud sagedused esinevad pidevalt salvestise ajal.</p>
 
